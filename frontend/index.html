@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare AI | Smart Campus Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-wrapper">
+    <div class="login-card">
+        <div class="brand-icon">✦</div>
+        <h1>CampusCare <span>AI</span></h1>
+        <p class="subtitle">Smart Campus Complaint Management</p>
+
+        <form id="loginForm">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="primary-btn">Sign In</button>
+        </form>
+        <p id="loginMessage" class="message"></p>
+        <p class="login-note">One platform. A better campus.</p>
+    </div>
+</div>
+
+<div id="appPage" class="hidden">
+    <aside class="sidebar">
+        <div class="side-brand">✦ CampusCare <span>AI</span></div>
+        <p class="side-label">MAIN MENU</p>
+        <nav id="navigation"></nav>
+        <button class="logout-btn" onclick="logout()">↪ Sign Out</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Smart Campus Management System</p>
+            </div>
+            <div class="user-info">
+                <div class="avatar">U</div>
+                <div><strong id="userName">User</strong>
+                <small id="userRole">User</small></div>
+            </div>
+        </header>
+
+        <section id="dashboardSection" class="page-section">
+            <div class="welcome">
+                <div>
+                    <h2>Welcome to CampusCare AI 👋</h2>
+                    <p>Making your campus safer, cleaner and better.</p>
+                </div>
+            </div>
+            <div id="stats" class="stats-grid"></div>
+            <div class="panel">
+                <h3>Recent Complaints</h3>
+                <div id="recentComplaints"></div>
+            </div>
+        </section>
+
+        <section id="submitSection" class="page-section hidden">
+            <div class="panel">
+                <h3>Register a New Complaint</h3>
+                <p class="muted">Describe the problem and our AI will analyze it.</p>
+                <form id="complaintForm">
+                    <label>Complaint Title</label>
+                    <input name="complaint_title" required placeholder="Example: Fan not working">
+
+                    <label>Complaint Description</label>
+                    <textarea name="complaint_description" required rows="4"
+                    placeholder="Explain the problem..."></textarea>
+
+                    <label>Campus Location</label>
+                    <input name="location" required placeholder="Example: Block A, Room 204">
+
+                    <label>Upload Photograph (optional)</label>
+                    <input name="photo" type="file" accept="image/png,image/jpeg,image/webp">
+
+                    <button class="primary-btn">Submit Complaint</button>
+                </form>
+                <div id="complaintResult"></div>
+            </div>
+        </section>
+
+        <section id="complaintsSection" class="page-section hidden">
+            <div class="panel">
+                <h3>Complaint Records</h3>
+                <div id="complaintList"></div>
+            </div>
+        </section>
+
+        <section id="chatSection" class="page-section hidden">
+            <div class="panel chat-panel">
+                <h3>CampusCare AI Assistant</h3>
+                <p class="muted">Ask about your complaints, status and deadlines.</p>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="bot-message">Hello! Welcome to CampusCare AI. How can I help you?</div>
+                </div>
+                <form id="chatForm" class="chat-form">
+                    <input id="chatQuestion" placeholder="Type your question..." required>
+                    <button class="primary-btn">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="assignSection" class="page-section hidden">
+            <div class="panel">
+                <h3>Assign Maintenance Task</h3>
+                <form id="assignForm">
+                    <label>Complaint ID</label>
+                    <input name="complaint_id" type="number" required>
+                    <label>Maintenance Staff ID</label>
+                    <input name="assigned_staff_id" type="number" required>
+                    <label>Task Description</label>
+                    <textarea name="task_description" required></textarea>
+                    <button class="primary-btn">Assign Task</button>
+                </form>
+                <p id="assignMessage" class="message"></p>
+            </div>
+        </section>
+
+        <section id="tasksSection" class="page-section hidden">
+            <div class="panel">
+                <h3>My Maintenance Tasks</h3>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <section id="verifySection" class="page-section hidden">
+            <div class="panel">
+                <h3>Verify Completed Tasks</h3>
+                <p class="muted">Approve or reject completed maintenance work.</p>
+                <form id="verifyForm">
+                    <label>Task ID</label>
+                    <input name="task_id" type="number" required>
+                    <label>Decision</label>
+                    <select name="decision">
+                        <option value="approve">Approve and Resolve</option>
+                        <option value="reject">Reject and Reopen</option>
+                    </select>
+                    <button class="primary-btn">Submit Decision</button>
+                </form>
+                <p id="verifyMessage" class="message"></p>
+            </div>
+        </section>
+
+        <section id="insightsSection" class="page-section hidden">
+            <div class="panel">
+                <h3>Campus Insights</h3>
+                <div id="insightContent"></div>
+            </div>
+        </section>
+
+        <div id="globalMessage" class="message"></div>
+    </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
